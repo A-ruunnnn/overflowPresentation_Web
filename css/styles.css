@@ -48,6 +48,16 @@ body {
   background-color: var(--bg-cream);
 }
 
+/* Soft full-screen warm brown filter over both background photos */
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(58, 30, 14, 0.35);
+  z-index: -2;
+  pointer-events: none;
+}
+
 /* Left Panel */
 .left-panel {
   position: relative;
@@ -115,7 +125,8 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(255, 250, 240, 0.58);
   box-shadow:
-    0 20px 48px rgba(36, 18, 8, 0.28),
+    0 28px 64px rgba(24, 11, 4, 70),
+    0 10px 24px rgba(24, 11, 4, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transform: translate(180px, -50px);
 }
@@ -357,9 +368,13 @@ body {
   user-select: none;
   object-fit: cover;
   object-position: right center;
-  z-index: -1;
-  opacity: 0.8;
-  filter: blur(5px) saturate(140%);
+  z-index: 0;
+  opacity: 1;
+  filter: blur(1.8px) saturate(140%) drop-shadow(0 18px 28px rgba(36, 18, 8, 70));
+}
+
+.blobs-bg--front {
+  z-index: 0;
 }
 
 .cup-3d-container {

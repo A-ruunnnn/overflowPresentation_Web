@@ -95,7 +95,7 @@ gltfLoader.load(
 
     model.position.set(
       -center.x * scale + -0.5,
-      -center.y * scale - 0.4,
+      -center.y * scale - 0.2,
       -center.z * scale
     );
 
