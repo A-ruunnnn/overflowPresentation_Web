@@ -62,9 +62,9 @@ const pivot = new THREE.Group();
 scene.add(pivot);
 
 // Resting orientation (slight iconic clockwise tilt like the hero mockup)
-const REST_ROT_X = 0.08;
+const REST_ROT_X = 0.3;
 const REST_ROT_Y = 0.0;
-const REST_ROT_Z = -0.18;
+const REST_ROT_Z = -0.2;
 
 let currentRotX = REST_ROT_X;
 let currentRotY = REST_ROT_Y;
@@ -90,12 +90,12 @@ gltfLoader.load(
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 2.25 / maxDim;
+    const scale = 2.2 / maxDim;
     model.scale.setScalar(scale);
 
     model.position.set(
-      -center.x * scale,
-      -center.y * scale,
+      -center.x * scale + -0.5,
+      -center.y * scale - 0.4,
       -center.z * scale
     );
 
