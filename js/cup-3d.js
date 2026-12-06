@@ -241,6 +241,14 @@ function endDrag(e) {
 renderer.domElement.addEventListener("pointerup", endDrag);
 renderer.domElement.addEventListener("pointercancel", endDrag);
 
+// Track whether any part of the 3D cup stage is still inside the viewport
+let isCupVisible = true;
+function updateCupVisibility() {
+  isCupVisible = container.getBoundingClientRect().left < window.innerWidth;
+}
+window.addEventListener("resize", updateCupVisibility, { passive: true });
+updateCupVisibility();
+
 // Responsive Resize Observer
 const resizeObserver = new ResizeObserver(() => {
   const width = Math.max(container.clientWidth, 1);
@@ -248,6 +256,7 @@ const resizeObserver = new ResizeObserver(() => {
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height);
+  updateCupVisibility();
 });
 resizeObserver.observe(container);
 
@@ -287,7 +296,10 @@ function animate() {
     shadowMesh.scale.set(shadowBaseScaleX * s, shadowBaseScaleY * s, 1);
   }
 
-  renderer.render(scene, camera);
+  // Skip GPU render pass when the right panel is completely clipped off-screen during narrow resize
+  if (isCupVisible) {
+    renderer.render(scene, camera);
+  }
 }
 
 // Pause rendering when tab is hidden to save CPU/GPU

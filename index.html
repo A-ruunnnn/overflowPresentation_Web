@@ -11,6 +11,29 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      var rawW = window.screen.availWidth || 0;
+      var baseW = rawW >= 1366 ? rawW : 1536;
+      var sw = Math.min(Math.max(baseW, window.innerWidth || 0), 1920);
+      var rawH = (window.screen.availHeight || 0) - 80;
+      var baseH = rawH >= 680 ? rawH : 864;
+      var sh = Math.min(Math.max(baseH, window.innerHeight || 0), 1200);
+      var root = document.documentElement;
+      root.style.setProperty("--stage-w", sw + "px");
+      root.style.setProperty("--stage-h", sh + "px");
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > sw && sw < 1920) {
+          sw = Math.min(window.innerWidth, 1920);
+          root.style.setProperty("--stage-w", sw + "px");
+        }
+        if (window.innerHeight > sh && sh < 1200) {
+          sh = Math.min(window.innerHeight, 1200);
+          root.style.setProperty("--stage-h", sh + "px");
+        }
+      });
+    })();
+  </script>
   <script type="importmap">
     {
       "imports": {
