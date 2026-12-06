@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVERFLOW — Cafe at Sandalwood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fredoka:wght@600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app" class="login-page">
+    <!-- Espresso blobs: above the left and right photos, behind the 3D cup -->
+    <img class="blobs-bg" src="assets/images/blobs.svg" alt="" aria-hidden="true" />
+    <!-- Left Column: Brand & Sign-In Form -->
+    <section class="left-panel" aria-label="Sign in">
+      <!-- Top-Left Circular Stamp Logo -->
+      <header class="brand-badge" aria-label="Overflow Cafe logo">
+        <svg viewBox="0 0 100 100" class="logo-svg" role="img" aria-label="OVERFLOW">
+          <defs>
+            <path id="topArc" d="M 18,54 A 32,32 0 1,1 82,54" />
+          </defs>
+          <!-- Outer badge circle -->
+          <circle cx="50" cy="50" r="46" fill="#E6D4BF" stroke="#4D2614" stroke-width="2.5" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#4D2614" stroke-width="1" opacity="0.65" />
+
+          <!-- Curved OVERFLOW text -->
+          <text fill="#4D2614" font-family="'Fredoka', sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">OVERFLOW</textPath>
+          </text>
+
+          <!-- Center cup/droplet emblem -->
+          <circle cx="50" cy="51" r="15" fill="#F6EFE0" stroke="#4D2614" stroke-width="2.2" />
+          <!-- Tiny handle -->
+          <path d="M 65,47 C 70,47 70,55 65,55" fill="none" stroke="#4D2614" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Coffee droplet inside -->
+          <path d="M 50,41 C 50,41 43,49.5 43,54 A 7,7 0 0,0 57,54 C 57,49.5 50,41 50,41 Z" fill="#4D2614" />
+
+          <!-- Bottom waves -->
+          <path d="M 33,73 Q 41.5,68 50,73 T 67,73" fill="none" stroke="#4D2614" stroke-width="2" stroke-linecap="round" />
+          <path d="M 37,80 Q 43.5,76 50,80 T 63,80" fill="none" stroke="#4D2614" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </header>
+
+      <div class="content-stack">
+        <!-- Stacked Hero Wordmark -->
+        <div class="wordmark-block">
+          <h1 class="wordmark" aria-label="OVERFLOW">
+            <span class="wordmark-line wordmark-line--light" aria-hidden="true">OVERFLOW</span>
+            <span class="wordmark-line wordmark-line--mid" aria-hidden="true">OVERFLOW</span>
+            <span class="wordmark-line wordmark-line--dark">OVERFLOW</span>
+          </h1>
+          <div class="cafe-tag">Cafe at Sandalwood</div>
+        </div>
+
+        <!-- Welcome Heading & Description -->
+        <div class="welcome-copy">
+          <h2 class="welcome-heading">
+            Welcome ! <span class="welcome-accent">Please sign in.</span>
+          </h2>
+          <p class="welcome-subtitle">
+            Please log in with your Google account to open the register. Choose your sign-in option below.
+          </p>
+        </div>
+
+        <!-- Sign-In Form -->
+        <form id="signin-form" class="signin-form" novalidate>
+          <!-- Email Pill -->
+          <label class="input-pill input-pill--email" for="email">
+            <span class="pill-icon pill-icon--email" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <circle cx="12" cy="8.2" r="4" />
+                <path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5z" />
+              </svg>
+            </span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="pill-input"
+              placeholder="Email"
+              autocomplete="email"
+              required
+            />
+          </label>
+
+          <!-- Password Pill -->
+          <label class="input-pill input-pill--password" for="password">
+            <span class="pill-icon pill-icon--password" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <circle cx="12" cy="9.2" r="3.4" />
+                <path d="M9.6 11.8L8.4 19.2a.8.8 0 0 0 .8.9h5.6a.8.8 0 0 0 .8-.9l-1.2-7.4h-4.8z" />
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="pill-input"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" class="signin-btn">SIGN IN</button>
+          </div>
+
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right Column: Organic Blobs & Interactive 3D Cup -->
+    <aside class="right-panel" aria-label="Interactive 3D Overflow coffee cup">
+      <!-- Interactive 3D Canvas Container -->
+      <div id="cup-3d-container" class="cup-3d-container">
+        <div id="cup-3d-loader" class="cup-3d-loader" aria-live="polite">
+          <span class="loader-spinner" aria-hidden="true"></span>
+          <span>Loading 3D cup…</span>
+        </div>
+        <div id="cup-3d-hint" class="cup-3d-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3.2-6.9" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Drag to rotate</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/script.js" defer></script>
+  <script type="module" src="js/cup-3d.js"></script>
+</body>
+</html>
