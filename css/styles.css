@@ -128,7 +128,7 @@ body {
     0 28px 64px rgba(24, 11, 4, 70),
     0 10px 24px rgba(24, 11, 4, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  transform: translate(180px, -50px);
+  transform: translate(-100px, -50px);
 }
 
 /* Stacked OVERFLOW Wordmark */
