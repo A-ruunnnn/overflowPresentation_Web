@@ -75,8 +75,8 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  /* top padding reserves room for the logo so content can never slide under it */
-  padding: clamp(72px, 9vh, 96px) 0 clamp(18px, 6vh, 68px);
+  /* top padding reserves room for the logo; extra bottom padding nudges the login tab slightly upward */
+  padding: clamp(56px, 6vh, 72px) 0 clamp(32px, 10vh, 108px);
   pointer-events: none;
 }
 
@@ -249,74 +249,94 @@ body {
   max-width: 440px;
 }
 
-/* Pill Input Containers */
+/* Pill Input Containers — Sunken / Recessed Glassmorphism Wells */
 .input-pill {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: clamp(10px, 1.4vh, 15px) 18px clamp(10px, 1.4vh, 15px) 14px;
-  border-radius: 24px;
+  gap: 12px;
+  padding: clamp(7px, 1vh, 10px) 22px clamp(7px, 1vh, 10px) 10px;
+  border-radius: 50px;
+  background: rgba(34, 16, 7, 0.32);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid rgba(24, 11, 4, 0.36);
+  border-top-color: rgba(18, 8, 3, 0.55);
+  border-bottom-color: rgba(255, 248, 236, 0.42);
+  box-shadow:
+    inset 0 4px 10px rgba(110, 94, 86, 0.486),
+    inset 0 1px 3px rgba(16, 7, 2, 0.65),
+    inset 2px 3px 8px rgba(16, 7, 2, 0.32),
+    inset 0 -2px 5px rgba(255, 238, 214, 0.12),
+    0 1px 0 rgba(255, 248, 236, 0.38);
   cursor: text;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .input-pill--email {
-  background-color: var(--pill-cream);
-  box-shadow: 0 2px 10px rgba(91, 40, 17, 0.04);
+  background: rgba(48, 24, 11, 0.24);
 }
 
 .input-pill--password {
-  background-color: var(--pill-brown);
-  box-shadow: 0 3px 12px rgba(91, 40, 17, 0.12);
+  background: rgba(34, 16, 7, 0.34);
 }
 
 .input-pill:focus-within {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(91, 40, 17, 0.14);
+  background: rgba(30, 14, 6, 0.38);
+  border-color: rgba(243, 201, 155, 0.45);
+  border-top-color: rgba(18, 8, 3, 0.55);
+  border-bottom-color: rgba(243, 201, 155, 0.68);
+  box-shadow:
+    inset 0 5px 12px rgba(16, 7, 2, 0.62),
+    inset 0 1px 3px rgba(16, 7, 2, 0.7),
+    inset 0 -2px 8px rgba(243, 201, 155, 0.22),
+    0 1px 0 rgba(255, 248, 236, 0.48),
+    0 0 0 2px rgba(243, 201, 155, 0.14);
 }
 
 /* Circular Icon Badges inside Pills */
 .pill-icon {
-  width: clamp(42px, 5vh, 50px);
-  height: clamp(42px, 5vh, 50px);
+  width: clamp(38px, 4.6vh, 46px);
+  height: clamp(38px, 4.6vh, 46px);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border: 1px solid rgba(255, 245, 232, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .pill-icon svg {
-  width: 52%;
-  height: 52%;
+  width: 50%;
+  height: 50%;
 }
 
 .pill-icon--email {
-  background-color: var(--icon-peach);
-  color: var(--espresso);
+  background-color: rgba(245, 223, 184, 0.22);
+  color: #f8e7ce;
 }
 
 .pill-icon--password {
-  background-color: var(--espresso);
-  color: #ffffff;
+  background-color: rgba(74, 32, 13, 0.45);
+  color: #f5dfb8;
 }
 
-/* White Inner Input */
+/* Transparent Glass Inner Input */
 .pill-input {
   width: 100%;
   min-width: 0;
   border: none;
   outline: none;
-  background-color: var(--input-bg);
-  color: var(--text-dark);
+  background: transparent;
+  color: #fbf5ec;
   font-family: "DM Sans", sans-serif;
   font-size: clamp(0.9rem, 2.8vw, 1.02rem);
-  padding: clamp(9px, 1.2vh, 12px) 18px;
-  border-radius: 999px;
+  padding: clamp(8px, 1.1vh, 11px) 6px;
+  border-radius: 50px;
 }
 
 .pill-input::placeholder {
-  color: var(--placeholder);
+  color: rgba(248, 240, 229, 0.62);
 }
 
 /* Sign In Button */
@@ -368,6 +388,9 @@ body {
 
 /* Right Panel: Organic Blobs & Interactive 3D Cup (locked to right stage; clipped cleanly on resize, never wraps) */
 .right-panel {
+  /* Matches Three.js PerspectiveCamera (fov 36, z 6.2, CUP_OFFSET_X -0.5, CUP_OFFSET_Y -0.1) */
+  --cup-cx: calc(50% - var(--scene-h) * 0.1241);
+  --cup-cy: calc(50% + var(--scene-h) * 0.0148);
   position: absolute;
   top: 0;
   left: calc(var(--scene-w) * 0.575);
@@ -409,6 +432,31 @@ body {
 
 .blobs-bg--front {
   z-index: 0;
+}
+
+/* Coffee splash images locked to the 3D cup's center and Three.js vertical camera scale */
+.cup-splash {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+  display: block;
+}
+
+.cup-splash--back {
+  left: calc(var(--cup-cx) - var(--scene-h) * 0.46);
+  top: calc(var(--cup-cy) - var(--scene-h) * 0.730);
+  width: calc(var(--scene-h) * 0.816);
+  z-index: 0;
+}
+
+.cup-splash--front {
+  left: calc(var(--cup-cx) - var(--scene-h) * 0.436);
+  top: calc(var(--cup-cy) - var(--scene-h) * 0.104);
+  width: calc(var(--scene-h) * 1.02);
+  z-index: 2;
 }
 
 .cup-3d-container {

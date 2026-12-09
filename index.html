@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fredoka:wght@600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
     (function () {
@@ -22,16 +22,6 @@
       var root = document.documentElement;
       root.style.setProperty("--stage-w", sw + "px");
       root.style.setProperty("--stage-h", sh + "px");
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > sw && sw < 1920) {
-          sw = Math.min(window.innerWidth, 1920);
-          root.style.setProperty("--stage-w", sw + "px");
-        }
-        if (window.innerHeight > sh && sh < 1200) {
-          sh = Math.min(window.innerHeight, 1200);
-          root.style.setProperty("--stage-h", sh + "px");
-        }
-      });
     })();
   </script>
   <script type="importmap">
@@ -43,12 +33,14 @@
     }
   </script>
 </head>
+
 <body>
   <main id="app" class="login-page">
     <!-- Espresso blobs: above the left and right photos, behind the 3D cup -->
     <img class="blobs-bg" src="assets/images/blobs.svg" alt="" aria-hidden="true" />
     <!-- Bottom blob: layered in front of the 3D cup -->
     <img class="blobs-bg blobs-bg--front" src="assets/images/blob-front.svg" alt="" aria-hidden="true" />
+
     <!-- Left Column: Brand & Sign-In Form -->
     <section class="left-panel" aria-label="Sign in">
       <!-- Top-Left Circular Stamp Logo -->
@@ -62,20 +54,24 @@
           <circle cx="50" cy="50" r="41" fill="none" stroke="#4D2614" stroke-width="1" opacity="0.65" />
 
           <!-- Curved OVERFLOW text -->
-          <text fill="#4D2614" font-family="'Fredoka', sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">
+          <text fill="#4D2614" font-family="'Fredoka', sans-serif" font-size="11.5" font-weight="700"
+            letter-spacing="1.6">
             <textPath href="#topArc" startOffset="50%" text-anchor="middle">OVERFLOW</textPath>
           </text>
 
           <!-- Center cup/droplet emblem -->
           <circle cx="50" cy="51" r="15" fill="#F6EFE0" stroke="#4D2614" stroke-width="2.2" />
           <!-- Tiny handle -->
-          <path d="M 65,47 C 70,47 70,55 65,55" fill="none" stroke="#4D2614" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 65,47 C 70,47 70,55 65,55" fill="none" stroke="#4D2614" stroke-width="2.2"
+            stroke-linecap="round" />
           <!-- Coffee droplet inside -->
           <path d="M 50,41 C 50,41 43,49.5 43,54 A 7,7 0 0,0 57,54 C 57,49.5 50,41 50,41 Z" fill="#4D2614" />
 
           <!-- Bottom waves -->
-          <path d="M 33,73 Q 41.5,68 50,73 T 67,73" fill="none" stroke="#4D2614" stroke-width="2" stroke-linecap="round" />
-          <path d="M 37,80 Q 43.5,76 50,80 T 63,80" fill="none" stroke="#4D2614" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M 33,73 Q 41.5,68 50,73 T 67,73" fill="none" stroke="#4D2614" stroke-width="2"
+            stroke-linecap="round" />
+          <path d="M 37,80 Q 43.5,76 50,80 T 63,80" fill="none" stroke="#4D2614" stroke-width="1.8"
+            stroke-linecap="round" />
         </svg>
       </header>
 
@@ -110,15 +106,8 @@
                 <path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5z" />
               </svg>
             </span>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              class="pill-input"
-              placeholder="Email"
-              autocomplete="email"
-              required
-            />
+            <input type="email" id="email" name="email" class="pill-input" placeholder="Email" autocomplete="email"
+              required />
           </label>
 
           <!-- Password Pill -->
@@ -129,15 +118,8 @@
                 <path d="M9.6 11.8L8.4 19.2a.8.8 0 0 0 .8.9h5.6a.8.8 0 0 0 .8-.9l-1.2-7.4h-4.8z" />
               </svg>
             </span>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              class="pill-input"
-              placeholder="Password"
-              autocomplete="current-password"
-              required
-            />
+            <input type="password" id="password" name="password" class="pill-input" placeholder="Password"
+              autocomplete="current-password" required />
           </label>
 
           <!-- Submit Button -->
@@ -152,6 +134,10 @@
 
     <!-- Right Column: Organic Blobs & Interactive 3D Cup -->
     <aside class="right-panel" aria-label="Interactive 3D Overflow coffee cup">
+      <!-- Coffee splashes locked to the 3D cup's center & camera scale -->
+      <img class="cup-splash cup-splash--back" src="assets/images/coffee-splash-2.png" alt="" aria-hidden="true" />
+      <img class="cup-splash cup-splash--front" src="assets/images/coffee-splash-1.png" alt="" aria-hidden="true" />
+
       <!-- Interactive 3D Canvas Container -->
       <div id="cup-3d-container" class="cup-3d-container">
         <div id="cup-3d-loader" class="cup-3d-loader" aria-live="polite">
@@ -159,7 +145,8 @@
           <span>Loading 3D cup…</span>
         </div>
         <div id="cup-3d-hint" class="cup-3d-hint" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 1 1-3.2-6.9" />
             <polyline points="21 3 21 9 15 9" />
           </svg>
@@ -172,4 +159,5 @@
   <script src="js/script.js" defer></script>
   <script type="module" src="js/cup-3d.js"></script>
 </body>
+
 </html>
